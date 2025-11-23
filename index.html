@@ -234,43 +234,42 @@
 
             <!-- Overlay Controls -->
             <div
-                class="absolute bottom-8 flex gap-4 bg-black/50 backdrop-blur-md p-2 rounded-full border border-white/10">
-                <button onclick="resetMosh()"
-                    class="btn-primary px-6 py-2 rounded-full text-xs font-bold transition flex items-center gap-2">
-                    <i class="fas fa-undo"></i> RESET
-                </button>
-                <button id="moshBtn"
-                    class="btn-secondary px-6 py-2 rounded-full text-xs font-bold transition flex items-center gap-2">
-                    <i class="fas fa-bolt"></i> RANDOM
-                </button>
-                <button
-                    class="btn-secondary px-6 py-2 rounded-full text-xs font-bold transition flex items-center gap-2"
-                    onclick="saveCanvas('png')">
-                    <i class="fas fa-download"></i> SAVE
-                </button>
-                <button
-                    class="btn-secondary px-6 py-2 rounded-full text-xs font-bold transition flex items-center gap-2"
-                    onclick="document.getElementById('upload').click()">
-                    <i class="fas fa-upload"></i> UPLOAD
-                </button>
+                class="absolute bottom-8 flex gap-4 bg-black/50 backdrop-blur-md p-3 rounded-full border border-white/10 items-center">
+                <div class="quick-actions" aria-label="Quick Actions">
+                    <button onclick="resetMosh()" class="quick-action" title="Reset all effects">
+                        <i class="fas fa-undo"></i><span>Reset</span>
+                    </button>
+                    <button id="moshBtn" class="quick-action" title="Randomize settings">
+                        <i class="fas fa-bolt"></i><span>Random</span>
+                    </button>
+                    <button class="quick-action" onclick="saveCanvas('png')" title="Save as PNG">
+                        <i class="fas fa-download"></i><span>Save</span>
+                    </button>
+                    <button class="quick-action" onclick="document.getElementById('upload').click()" title="Upload a source image">
+                        <i class="fas fa-upload"></i><span>Upload</span>
+                    </button>
+                </div>
 
                 <!-- Zoom Controls -->
-                <div class="flex items-center gap-1 border-l border-gray-600 pl-4 ml-2">
-                    <button
-                        class="w-8 h-8 bg-[#222] border border-[#444] rounded-full hover:bg-white hover:text-black transition flex items-center justify-center"
-                        onclick="changeZoom(-0.1)" title="Zoom Out">
-                        <i class="fas fa-minus text-xs"></i>
-                    </button>
-                    <button
-                        class="w-8 h-8 bg-[#222] border border-[#444] rounded-full hover:bg-white hover:text-black transition flex items-center justify-center"
-                        onclick="resetZoom()" title="Reset Zoom">
-                        <i class="fas fa-search text-xs"></i>
-                    </button>
-                    <button
-                        class="w-8 h-8 bg-[#222] border border-[#444] rounded-full hover:bg-white hover:text-black transition flex items-center justify-center"
-                        onclick="changeZoom(0.1)" title="Zoom In">
-                        <i class="fas fa-plus text-xs"></i>
-                    </button>
+                <div class="flex items-center gap-2 border-l border-gray-600 pl-4 ml-2">
+                    <div id="zoom-readout" class="text-[10px] text-gray-300 font-mono min-w-[46px] text-center">100%</div>
+                    <div class="flex items-center gap-1">
+                        <button
+                            class="w-8 h-8 bg-[#222] border border-[#444] rounded-full hover:bg-white hover:text-black transition flex items-center justify-center"
+                            onclick="changeZoom(-0.1)" title="Zoom Out">
+                            <i class="fas fa-minus text-xs"></i>
+                        </button>
+                        <button
+                            class="w-8 h-8 bg-[#222] border border-[#444] rounded-full hover:bg-white hover:text-black transition flex items-center justify-center"
+                            onclick="resetZoom()" title="Reset Zoom">
+                            <i class="fas fa-search text-xs"></i>
+                        </button>
+                        <button
+                            class="w-8 h-8 bg-[#222] border border-[#444] rounded-full hover:bg-white hover:text-black transition flex items-center justify-center"
+                            onclick="changeZoom(0.1)" title="Zoom In">
+                            <i class="fas fa-plus text-xs"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -284,14 +283,29 @@
                     <i class="fas fa-sparkles text-purple-400"></i> AI Designer
                 </h2>
                 <p class="text-[10px] text-gray-400 mb-2">Describe a vibe (e.g. "Broken VHS", "Cyberpunk")</p>
-                <div class="flex gap-2">
+                <div class="flex gap-2 items-center mb-2">
                     <input type="text" id="ai-prompt"
                         class="w-full bg-[#222] border border-[#333] rounded-l px-2 py-1 text-xs text-white focus:border-white outline-none"
                         placeholder="Type prompt..." onkeydown="if(event.key==='Enter') callGemini('text')">
-                    <button onclick="callGemini('text')" class="btn-primary px-3 py-1 rounded-r text-xs font-bold"
-                        id="ai-btn-go">
-                        GO
+                    <div class="flex flex-col items-center text-[9px] text-gray-500 leading-tight pr-1">
+                        <span class="text-gray-400">~1.5s</span>
+                        <span class="uppercase tracking-wide">ping</span>
+                    </div>
+                    <button onclick="callGemini('text')" class="btn-primary px-3 py-1 rounded-r text-xs font-bold flex items-center gap-1"
+                        id="ai-btn-go" title="Send prompt to Gemini">
+                        <i class="fas fa-paper-plane"></i> GO
                     </button>
+                </div>
+
+                <div class="flex flex-wrap gap-2 mb-2">
+                    <button class="chip" onclick="applyPreset('Broken VHS noise and tape smear')">Broken VHS</button>
+                    <button class="chip" onclick="applyPreset('Neo-Tokyo rain with electric signage reflections')">Neo-Tokyo Rain</button>
+                    <button class="chip" onclick="applyPreset('Acid rave poster, brutalist type, halftone gradients')">Rave Poster</button>
+                </div>
+
+                <div class="flex items-start gap-2 text-[10px] text-gray-500 mb-3">
+                    <i class="fas fa-lightbulb text-yellow-400 mt-[2px]"></i>
+                    <span>Tip: mix a short vibe + subject ("analog scan of a robot mask") or drop an image and hit Magic Analyze.</span>
                 </div>
 
                 <div class="mt-2 border-t border-[#333] pt-2">
@@ -316,6 +330,7 @@
                     <div class="accordion-header" onclick="toggleAccordion(this)"><span
                             class="flex items-center gap-2"><i class="fas fa-adjust text-xs text-gray-500"></i>
                             Invert</span><i class="fas fa-chevron-right arrow text-[10px] text-gray-500"></i></div>
+                    <div class="accordion-summary">Flip every channel for a stark negative print.</div>
                     <div class="accordion-content">
                         <div class="pb-4 space-y-3">
                             <div
@@ -332,6 +347,7 @@
                     <div class="accordion-header" onclick="toggleAccordion(this)"><span
                             class="flex items-center gap-2"><i class="fas fa-tint-slash text-xs text-gray-500"></i>
                             Grayscale</span><i class="fas fa-chevron-right arrow text-[10px] text-gray-500"></i></div>
+                    <div class="accordion-summary">Blend the original with quantized monochrome levels.</div>
                     <div class="accordion-content">
                         <div class="pb-4 space-y-3">
                             <div
@@ -363,6 +379,7 @@
                     <div class="accordion-header" onclick="toggleAccordion(this)"><span
                             class="flex items-center gap-2"><i class="fas fa-adjust text-xs text-gray-500"></i> Notan
                             Slice</span><i class="fas fa-chevron-right arrow text-[10px] text-gray-500"></i></div>
+                    <div class="accordion-summary">Gate light and dark bands to carve graphic silhouettes.</div>
                     <div class="accordion-content">
                         <div class="pb-6 space-y-4">
                             <div
@@ -531,6 +548,13 @@
         /* --- GEMINI API INTEGRATION --- */
         const apiKey = "";
 
+        function applyPreset(text) {
+            const promptInput = document.getElementById('ai-prompt');
+            promptInput.value = text;
+            promptInput.focus();
+            callGemini('text');
+        }
+
         async function callGemini(mode) {
             const promptInput = document.getElementById('ai-prompt');
             const status = document.getElementById('ai-status');
@@ -645,7 +669,11 @@
         function toggleSettings() { document.getElementById('settings-modal').classList.toggle('open'); }
         function changeZoom(delta) { zoomLevel += delta; if (zoomLevel < 0.1) zoomLevel = 0.1; if (zoomLevel > 5) zoomLevel = 5; applyZoom(); }
         function resetZoom() { zoomLevel = 1; applyZoom(); }
-        function applyZoom() { document.getElementById('moshCanvas').style.transform = `scale(${zoomLevel})`; }
+        function applyZoom() {
+            document.getElementById('moshCanvas').style.transform = `scale(${zoomLevel})`;
+            const hud = document.getElementById('zoom-readout');
+            if (hud) hud.innerText = `${Math.round(zoomLevel * 100)}%`;
+        }
 
         function stepValue(id, step, max) {
             const el = document.getElementById(id); if (!el) return;
@@ -697,6 +725,7 @@
         const canvas = document.getElementById('moshCanvas');
         const ctx = canvas.getContext('2d', { willReadFrequently: true });
         let originalImage = new Image();
+        applyZoom();
         originalImage.src = 'https://images.unsplash.com/photo-1482160549825-59d1b23cb208?auto=format&fit=crop&w=1200&q=80';
         originalImage.crossOrigin = "Anonymous";
         originalImage.onload = () => {

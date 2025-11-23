@@ -122,6 +122,21 @@ button {
     background-color: var(--secondary-bg);
 }
 
+.chip {
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-color);
+    padding: 4px 10px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    border-radius: 999px;
+}
+
+.chip:hover {
+    border-color: var(--text-color);
+    background: var(--secondary-bg);
+}
+
 /* Inputs */
 input[type="text"],
 input[type="number"],
@@ -200,6 +215,14 @@ input[type=range]::-webkit-slider-runnable-track {
     transition: max-height 0.3s ease-out;
 }
 
+.accordion-summary {
+    font-size: 10px;
+    color: #8c8c8c;
+    line-height: 1.4;
+    margin-top: -6px;
+    margin-bottom: 6px;
+}
+
 .accordion-item.active .accordion-content {
     max-height: 600px;
 }
@@ -263,4 +286,40 @@ nav span {
         linear-gradient(-45deg, #111 25%, transparent 25%),
         linear-gradient(45deg, transparent 75%, #111 75%),
         linear-gradient(-45deg, transparent 75%, #111 75%) !important;
+}
+
+.quick-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+    padding: 6px 8px;
+    border-radius: 999px;
+}
+
+.quick-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.quick-action i {
+    font-size: 12px;
+}
+
+.quick-action span {
+    opacity: 0.85;
+}
+
+.quick-action:hover {
+    border-color: var(--text-color);
+    background: rgba(255, 255, 255, 0.08);
 }
