@@ -9,288 +9,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
     <!-- Added jsPDF for Poster Generation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=VT323&family=Creepster&family=Nosifer&display=swap');
-        /* Weird fonts for Shizzle */
-
-        :root {
-            --bg-dark: #0a0a0a;
-            --panel-dark: #111111;
-            --accent: #ffffff;
-            --border: #333;
-            --highlight: #444;
-            --slider-track: #333;
-            --slider-fill: #7eaaff;
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: white;
-            font-family: 'Inter', sans-serif;
-            overflow: hidden;
-            user-select: none;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            background: var(--bg-dark);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #333;
-            border-radius: 3px;
-        }
-
-        /* Mosh UI Elements */
-        .mosh-btn {
-            border: 1px solid white;
-            border-radius: 9999px;
-            padding: 8px 24px;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 1px;
-            transition: all 0.2s;
-            text-transform: uppercase;
-        }
-
-        .mosh-btn:hover {
-            background: white;
-            color: black;
-        }
-
-        /* Standard Range Slider */
-        input[type=range].std-range {
-            -webkit-appearance: none;
-            width: 100%;
-            background: transparent;
-        }
-
-        input[type=range].std-range::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            height: 16px;
-            width: 16px;
-            border-radius: 50%;
-            background: #fff;
-            cursor: pointer;
-            margin-top: -7px;
-            box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
-        }
-
-        input[type=range].std-range::-webkit-slider-runnable-track {
-            width: 100%;
-            height: 2px;
-            cursor: pointer;
-            background: #444;
-        }
-
-        /* Accordion */
-        .accordion-item {
-            border-bottom: 1px solid #222;
-        }
-
-        .accordion-header {
-            padding: 12px 0;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .accordion-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out;
-        }
-
-        .accordion-item.active .accordion-content {
-            max-height: 600px;
-        }
-
-        .accordion-item.active .arrow {
-            transform: rotate(90deg);
-        }
-
-        /* Stepper Control (+/-) */
-        .stepper-btn {
-            width: 24px;
-            height: 24px;
-            background: #222;
-            border: 1px solid #444;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 10px;
-        }
-
-        .stepper-btn:hover {
-            background: #333;
-        }
-
-        .stepper-val {
-            background: #111;
-            border: 1px solid #333;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-family: 'Space Mono', monospace;
-            font-size: 11px;
-            min-width: 30px;
-            text-align: center;
-        }
-
-        /* --- DUAL SLIDER STYLES --- */
-        .dual-slider-container {
-            position: relative;
-            width: 100%;
-            height: 30px;
-            display: flex;
-            align-items: center;
-        }
-
-        .slider-track {
-            position: absolute;
-            height: 4px;
-            width: 100%;
-            background: var(--slider-track);
-            border-radius: 2px;
-            z-index: 1;
-        }
-
-        .slider-fill {
-            position: absolute;
-            height: 4px;
-            background: var(--slider-fill);
-            /* Blue fill */
-            border-radius: 2px;
-            z-index: 2;
-        }
-
-        .range-input {
-            position: absolute;
-            width: 100%;
-            pointer-events: none;
-            -webkit-appearance: none;
-            background: none;
-            z-index: 3;
-        }
-
-        .range-input::-webkit-slider-thumb {
-            pointer-events: auto;
-            -webkit-appearance: none;
-            height: 20px;
-            width: 20px;
-            border-radius: 50%;
-            background: white;
-            border: 2px solid #000;
-            cursor: pointer;
-            margin-top: -8px;
-            /* alignment fix */
-        }
-
-        /* Specific color for left thumb */
-        .dual-left-thumb::-webkit-slider-thumb {
-            background: #7eaaff;
-            border: 2px solid #000;
-        }
-
-        /* Canvas Area */
-        #canvas-container {
-            background-image:
-                linear-gradient(45deg, #1a1a1a 25%, transparent 25%),
-                linear-gradient(-45deg, #1a1a1a 25%, transparent 25%),
-                linear-gradient(45deg, transparent 75%, #1a1a1a 75%),
-                linear-gradient(-45deg, transparent 75%, #1a1a1a 75%);
-            background-size: 20px 20px;
-            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
-            position: relative;
-        }
-
-        .loading-spinner {
-            border: 3px solid rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            border-top: 3px solid white;
-            width: 20px;
-            height: 20px;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-
-        /* Modal */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s;
-            backdrop-filter: blur(4px);
-        }
-
-        .modal-overlay.open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .modal-content {
-            background: #111;
-            border: 1px solid #333;
-            border-radius: 12px;
-            width: 340px;
-            padding: 20px;
-            transform: translateY(20px);
-            transition: transform 0.3s;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-        }
-
-        .modal-overlay.open .modal-content {
-            transform: translateY(0);
-        }
-
-        /* Tabs in Poster Modal */
-        .poster-tab {
-            padding: 8px 12px;
-            cursor: pointer;
-            border-bottom: 2px solid transparent;
-            color: #666;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .poster-tab.active {
-            border-bottom: 2px solid #3b82f6;
-            color: white;
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="h-screen flex flex-col">
@@ -470,9 +189,7 @@
     <!-- NAVBAR -->
     <nav class="h-16 border-b border-[#222] flex items-center justify-between px-8 bg-[#0a0a0a] z-30 relative">
         <div class="flex items-center gap-4">
-            <h1
-                class="text-xl font-black tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-500">
-                OR3S1</h1>
+            <h1 class="text-xl font-black tracking-tighter text-white">OR3S1</h1>
             <span class="text-xs text-gray-500 font-mono tracking-widest border-l border-gray-700 pl-4">AI ART
                 GENERATOR</span>
         </div>
@@ -519,20 +236,20 @@
             <div
                 class="absolute bottom-8 flex gap-4 bg-black/50 backdrop-blur-md p-2 rounded-full border border-white/10">
                 <button onclick="resetMosh()"
-                    class="bg-red-900/80 border border-red-700 px-6 py-2 rounded-full text-xs font-bold hover:bg-red-600 text-white transition flex items-center gap-2">
+                    class="btn-primary px-6 py-2 rounded-full text-xs font-bold transition flex items-center gap-2">
                     <i class="fas fa-undo"></i> RESET
                 </button>
                 <button id="moshBtn"
-                    class="bg-[#222] border border-[#444] px-6 py-2 rounded-full text-xs font-bold hover:bg-white hover:text-black transition flex items-center gap-2">
+                    class="btn-secondary px-6 py-2 rounded-full text-xs font-bold transition flex items-center gap-2">
                     <i class="fas fa-bolt"></i> RANDOM
                 </button>
                 <button
-                    class="bg-[#222] border border-[#444] px-6 py-2 rounded-full text-xs font-bold hover:bg-white hover:text-black transition flex items-center gap-2"
+                    class="btn-secondary px-6 py-2 rounded-full text-xs font-bold transition flex items-center gap-2"
                     onclick="saveCanvas('png')">
                     <i class="fas fa-download"></i> SAVE
                 </button>
                 <button
-                    class="bg-[#222] border border-[#444] px-6 py-2 rounded-full text-xs font-bold hover:bg-white hover:text-black transition flex items-center gap-2"
+                    class="btn-secondary px-6 py-2 rounded-full text-xs font-bold transition flex items-center gap-2"
                     onclick="document.getElementById('upload').click()">
                     <i class="fas fa-upload"></i> UPLOAD
                 </button>
@@ -571,8 +288,7 @@
                     <input type="text" id="ai-prompt"
                         class="w-full bg-[#222] border border-[#333] rounded-l px-2 py-1 text-xs text-white focus:border-white outline-none"
                         placeholder="Type prompt..." onkeydown="if(event.key==='Enter') callGemini('text')">
-                    <button onclick="callGemini('text')"
-                        class="bg-white text-black px-3 py-1 rounded-r text-xs font-bold hover:bg-gray-200"
+                    <button onclick="callGemini('text')" class="btn-primary px-3 py-1 rounded-r text-xs font-bold"
                         id="ai-btn-go">
                         GO
                     </button>
@@ -580,7 +296,7 @@
 
                 <div class="mt-2 border-t border-[#333] pt-2">
                     <button onclick="callGemini('image')"
-                        class="w-full bg-purple-900/30 border border-purple-500 text-purple-300 hover:bg-purple-800 hover:text-white py-1 rounded text-[10px] font-bold transition flex items-center justify-center gap-2"
+                        class="btn-secondary w-full py-1 rounded text-[10px] font-bold transition flex items-center justify-center gap-2"
                         id="ai-btn-magic">
                         <i class="fas fa-wand-magic-sparkles"></i> ✨ MAGIC ANALYZE
                     </button>
@@ -605,7 +321,8 @@
                             <div
                                 class="flex items-center justify-between text-[10px] text-gray-400 uppercase font-mono">
                                 <span>Invert Colors</span><input type="checkbox" id="invert-toggle" class="accent-white"
-                                    onchange="renderMosh()"></div>
+                                    onchange="renderMosh()">
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -620,7 +337,8 @@
                             <div
                                 class="flex items-center justify-between text-[10px] text-gray-400 uppercase font-mono">
                                 <span>B/W Enabled</span><input type="checkbox" id="bw-toggle" class="accent-white"
-                                    onchange="renderMosh()"></div>
+                                    onchange="renderMosh()">
+                            </div>
                             <div>
                                 <div class="flex justify-between text-[10px] text-gray-400 mb-1"><span>Mix Amount</span>
                                 </div><input type="range" class="std-range" min="0" max="100" value="100" id="bw-mix"
@@ -650,7 +368,8 @@
                             <div
                                 class="flex items-center justify-between text-[10px] text-gray-400 uppercase font-mono">
                                 <span>Enabled</span><input type="checkbox" id="notan-toggle" class="accent-white"
-                                    onchange="renderMosh()"></div>
+                                    onchange="renderMosh()">
+                            </div>
                             <div class="bg-[#1a1a1a] p-3 rounded-lg border border-[#333]">
                                 <div class="text-[10px] text-gray-300 text-center mb-4 leading-tight">Separate White and
                                     Black (Notan).</div>
@@ -780,7 +499,8 @@
                             <div
                                 class="flex items-center justify-between text-[10px] text-gray-400 uppercase font-mono">
                                 <span>Enabled</span><input type="checkbox" id="slice-toggle" class="accent-white"
-                                    onchange="renderMosh()"></div>
+                                    onchange="renderMosh()">
+                            </div>
                             <div class="bg-[#1a1a1a] p-3 rounded-lg border border-[#333]">
                                 <div class="dual-slider-container mb-2">
                                     <div class="slider-track"></div>
